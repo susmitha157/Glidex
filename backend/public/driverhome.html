@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlideX - Ride Requests</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: url('https://www.uberapps.tech/blog/images/top-leading-ride-sharing-apps.jpg') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+            color: #fff;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #000;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .ride-request {
+            background: #fff;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            text-align: left;
+        }
+
+        .btn {
+            margin-top: 10px;
+            padding: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            background: #1db5df;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #0f8aa3;
+        }
+
+        .no-requests {
+            font-size: 18px;
+            color: #555;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Ride Requests</h1>
+        <div id="rideRequests"></div>
+        <p id="noRequests" class="no-requests">No ride requests at the moment.</p>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Load existing ride requests or set default ones if not found
+            let rideRequests = JSON.parse(localStorage.getItem("rideRequests"));
+
+            if (!rideRequests) {
+                rideRequests = [
+                    { id: 1, passenger: "Anwar", pickup: "Vizag", dropoff: "Bengaluru" },
+                    { id: 2, passenger: "Mahesh", pickup: "Guntur", dropoff: "Chennai" }
+                ];
+                localStorage.setItem("rideRequests", JSON.stringify(rideRequests));
+            }
+
+            const rideRequestsContainer = document.getElementById("rideRequests");
+            const noRequestsMsg = document.getElementById("noRequests");
+
+            function updateRequests() {
+                rideRequestsContainer.innerHTML = "";
+                if (rideRequests.length === 0) {
+                    noRequestsMsg.style.display = "block";
+                    return;
+                }
+
+                noRequestsMsg.style.display = "none";
+
+                rideRequests.forEach(request => {
+                    let requestDiv = document.createElement("div");
+                    requestDiv.classList.add("ride-request");
+                    requestDiv.innerHTML = `
+                        <p><strong>Passenger:</strong> ${request.passenger}</p>
+                        <p><strong>Pickup:</strong> ${request.pickup}</p>
+                        <p><strong>Dropoff:</strong> ${request.dropoff}</p>
+                        <button class="btn" onclick="acceptRide(${request.id})">Accept Ride</button>
+                    `;
+                    rideRequestsContainer.appendChild(requestDiv);
+                });
+            }
+
+            window.acceptRide = function(id) {
+                const requestIndex = rideRequests.findIndex(req => req.id === id);
+                if (requestIndex !== -1) {
+                    let acceptedRide = rideRequests.splice(requestIndex, 1)[0];
+                    localStorage.setItem("acceptedRide", JSON.stringify(acceptedRide));
+                    localStorage.setItem("rideRequests", JSON.stringify(rideRequests));
+                    alert(`You accepted the ride for ${acceptedRide.passenger}!`);
+                    updateRequests();
+                }
+            };
+
+            updateRequests();
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlideX - Ride Confirmation</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: url('https://www.uberapps.tech/blog/images/top-leading-ride-sharing-apps.jpg') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            color: #fff;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #000;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .ride-info {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            text-align: left;
+        }
+
+        .ride-info p {
+            font-size: 18px;
+            margin: 10px 0;
+        }
+
+        .confirm-btn {
+            margin-top: 20px;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        .confirm-btn:hover {
+            background: #218838;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Confirm Your Ride</h1>
+        <div class="ride-info" id="rideDetails"></div>
+        <button class="confirm-btn" onclick="confirmBooking()">Confirm Booking</button>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const selectedDriverPhone = localStorage.getItem("selectedRide");
+            const drivers = JSON.parse(localStorage.getItem("drivers")) || [];
+            const rideDetailsContainer = document.getElementById("rideDetails");
+
+            if (!selectedDriverPhone) {
+                rideDetailsContainer.innerHTML = "<p>No ride selected.</p>";
+                return;
+            }
+
+            const selectedDriver = drivers.find(driver => driver.phone === selectedDriverPhone);
+
+            if (!selectedDriver) {
+                rideDetailsContainer.innerHTML = "<p>Ride details not found.</p>";
+                return;
+            }
+
+            rideDetailsContainer.innerHTML = `
+                <p><strong>Driver Phone:</strong> ${selectedDriver.phone}</p>
+                <p><strong>Car:</strong> ${selectedDriver.carMake} ${selectedDriver.carModel} (${selectedDriver.carYear})</p>
+                <p><strong>Seats Available:</strong> ${selectedDriver.seats}</p>
+                <p><strong>Fare:</strong> ₹${selectedDriver.fare}</p>
+            `;
+        });
+
+        function confirmBooking() {
+            alert("Your ride has been booked successfully!");
+            window.location.href = "success.html"; // Redirect to success page
+        }
+    </script>
+
+</body>
+</html>

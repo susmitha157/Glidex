@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeRide - Sign Up</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background: url('https://www.uberapps.tech/blog/images/top-leading-ride-sharing-apps.jpg') no-repeat center center/cover; /* Background image */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+        }
+
+        .container {
+            background: rgba(166, 163, 163, 0.9); /* White container with transparency */
+            width: 360px;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .header {
+            background: #1db5df;
+            color: #fff;
+            padding: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 10px 10px 0 0;
+        }
+
+        h1 {
+            font-size: 28px;
+            color: #333;
+        }
+
+        h2 {
+            font-size: 18px;
+            color: #555;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        button {
+            width: 48%;
+            padding: 10px;
+            border: none;
+            color: white;
+            background: #1db5df;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #128fa3;
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 600px) {
+            .container {
+                width: 90%;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Welcome to</h2>
+    <h1>GlideX</h1>
+    <h2>Create Your Account:</h2>
+
+    <form onsubmit="handleSignup(event)">
+        <input type="text" id="firstName" placeholder="First Name" required>
+        <input type="text" id="lastName" placeholder="Last Name" required>
+        <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" pattern="[0-9]{10}" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+
+        <div class="btn-container">
+            <button type="button" onclick="window.location.href='login5.html'">BACK</button>
+            <button type="submit">SIGN UP</button>
+        </div>
+    </form>
+</div>
+<script>
+async function handleSignup(event) {
+    event.preventDefault(); // Prevent form submission
+
+    // Get form values and trim them
+    const firstName = document.getElementById('firstName').value.trim();
+    const lastName = document.getElementById('lastName').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const password = document.getElementById('password').value.trim();
+    const confirmPassword = document.getElementById('confirmPassword').value.trim();
+
+    // Debugging logs
+    console.log("Password:", password);
+    console.log("Confirm Password:", confirmPassword);
+    console.log("Password Match:", password === confirmPassword);
+
+    // Check if passwords match
+    if (password !== confirmPassword) {
+        alert("Passwords do not match!");
+        return;
+    }
+
+    // Send data to the server (Now includes confirmPassword)
+    try {
+        const response = await fetch('http://localhost:5000/api/signup', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ firstName, lastName, phone, password, confirmPassword }) // Fixed
+        });
+
+        const data = await response.json();
+        if (response.ok) {
+            alert("Account created successfully!");
+            window.location.href = 'login5.html'; // Redirect to login page
+        } else {
+            alert(data.error); // Show error from backend
+        }
+    } catch (error) {
+        alert("Something went wrong. Please try again.");
+        console.error(error);
+    }
+}
+</script>
+</body>
+</html>

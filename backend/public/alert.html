@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RideZoo Location Access</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background: url('https://www.uberapps.tech/blog/images/top-leading-ride-sharing-apps.jpg') no-repeat center center/cover; /* Background image */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+        }
+
+        .container {
+            background:  rgba(166, 163, 163, 0.9);
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .location-icon {
+            font-size: 50px;
+            color: #007bbf;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px;
+            border: none;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: 0.3s;
+            color: #fff;
+        }
+
+        .btn.allow {
+            background: #88caed;
+        }
+
+        .btn.allow:hover {
+            background: #88caed;
+        }
+
+        .btn.deny {
+            background: #f75c51;
+        }
+
+        .btn.deny:hover {
+            background: #de4e4e;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="location-icon">📍</div>
+    <h2>Allow <b>GlideX</b> to access this device's location?</h2>
+    <p>We need your location to provide accurate ride services.</p>
+
+    <div class="btn-group">
+        <button class="btn allow" onclick="allowLocation()">ALLOW ONLY WHILE USING THE APP</button>
+        <button class="btn deny" onclick="denyLocation()">DENY</button>
+    </div>
+</div>
+
+<script>
+    function allowLocation() {
+        window.location.href = "location.html";
+    }
+
+    function denyLocation() {
+        alert("Location access denied.");
+    }
+</script>
+
+</body>
+</html>

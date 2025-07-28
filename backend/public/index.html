@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlideX - About</title>
+    <style>
+        /* General Styles */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: Arial, sans-serif;
+            color: #000000;
+        }
+
+        /* Background Image */
+        body {
+            background: url('https://www.uberapps.tech/blog/images/top-leading-ride-sharing-apps.jpg') no-repeat center center/cover;
+        }
+
+        /* Navbar */
+        .navbar {
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+
+        .login-btn {
+            padding: 10px 20px;
+            font-size: 18px;
+            font-weight: bold;
+            background: #1db5df;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            background: #0f8aa3;
+        }
+
+        main {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 100px 20px;
+            margin-top: 50px;
+        }
+
+        .about {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(246, 235, 235, 0.75);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(250, 246, 246, 0.8);
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        .about h2 {
+            font-size: 42px;
+            color: #4CAF50;
+        }
+
+        .about p {
+            font-size: 20px;
+            line-height: 1.8;
+        }
+
+        .features {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 20px;
+            width: 30%;
+            backdrop-filter: blur(12px); /* Subtle blur effect */
+            color: #000000;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+
+        .feature:hover {
+            transform: scale(1.05);
+        }
+
+        footer {
+            color: #000000;
+            text-align: center;
+            padding: 10px 0;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<div class="navbar">
+    <button class="login-btn" onclick="location.href='login5.html'">Login</button>
+</div>
+
+<main>
+    <section class="about">
+        <h2>Welcome to GlideX</h2>
+        <p>GlideX is an innovative ride-sharing platform designed to make your travel safer, faster, and more convenient. 
+           Experience seamless booking, real-time tracking, and reliable drivers at your fingertips.</p>
+        <div class="features">
+            <div class="feature">
+                <h3>🚗 Easy Booking</h3>
+                <p>Book rides in just a few clicks with our intuitive interface.</p>
+            </div>
+            <div class="feature">
+                <h3>🔒 Safe & Secure</h3>
+                <p>Verified drivers and secure payments ensure your safety.</p>
+            </div>
+            <div class="feature">
+                <h3>📍 Real-Time Tracking</h3>
+                <p>Track your ride in real-time for a transparent experience.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>&copy; 2025 GlideX. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

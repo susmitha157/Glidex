@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GlideX - Driver Dashboard</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: url('https://www.uberapps.tech/blog/images/top-leading-ride-sharing-apps.jpg') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+      color: #fff;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 600px;
+      padding: 40px;
+      background: rgba(255, 255, 255, 0.9);
+      color: #000;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+
+    .car-info {
+      text-align: left;
+      background: #fff;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    .btn {
+      margin-top: 10px;
+      padding: 15px;
+      font-size: 18px;
+      font-weight: bold;
+      background: #1db5df;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #0f8aa3;
+    }
+
+    .logout-btn {
+      background: #ff4d4d;
+    }
+
+    .logout-btn:hover {
+      background: #cc0000;
+    }
+
+    .btn-container {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        width: 95%;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Welcome, Driver</h1>
+    <p>Your registered car details:</p>
+    <div class="car-info" id="driverDetails">
+      <label>Phone:</label>
+      <input type="tel" id="phone" placeholder="Enter phone number" />
+
+      <label>License:</label>
+      <input type="text" id="license" placeholder="Enter license number" />
+
+      <label>Car Make:</label>
+      <input type="text" id="carMake" placeholder="Car brand (e.g., Toyota)" />
+
+      <label>Car Model:</label>
+      <input type="text" id="carModel" placeholder="Car model (e.g., Corolla)" />
+
+      <label>Car Year:</label>
+      <input type="number" id="carYear" placeholder="Year (e.g., 2020)" min="1980" max="2025" />
+
+      <label>Available Seats:</label>
+      <input type="number" id="seats" placeholder="Enter available seats" min="1" />
+
+      <label>Starting Location:</label>
+      <input type="text" id="startLocation" placeholder="Enter starting location" />
+
+      <label>Destination:</label>
+      <input type="text" id="destination" placeholder="Enter destination" />
+    </div>
+
+    <div class="btn-container">
+      <button class="btn" onclick="saveCarDetails()">Save Details</button>
+      <button class="btn" onclick="window.location.href='driverhome.html'">View Ride Requests</button>
+      <button class="btn logout-btn" onclick="logout()">Log Out</button>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const driverData = JSON.parse(localStorage.getItem("driver")) || {};
+
+      document.getElementById("phone").value = driverData.phone || "";
+      document.getElementById("license").value = driverData.license || "";
+      document.getElementById("carMake").value = driverData.carMake || "";
+      document.getElementById("carModel").value = driverData.carModel || "";
+      document.getElementById("carYear").value = driverData.carYear || "";
+      document.getElementById("seats").value = driverData.seats || "";
+      document.getElementById("startLocation").value = driverData.startLocation || "";
+      document.getElementById("destination").value = driverData.destination || "";
+    });
+
+    function saveCarDetails() {
+      const phone = document.getElementById("phone").value.trim();
+      const license = document.getElementById("license").value.trim();
+      const carMake = document.getElementById("carMake").value.trim();
+      const carModel = document.getElementById("carModel").value.trim();
+      const carYear = document.getElementById("carYear").value.trim();
+      const seats = document.getElementById("seats").value.trim();
+      const startLocation = document.getElementById("startLocation").value.trim();
+      const destination = document.getElementById("destination").value.trim();
+
+      if (
+        !phone ||
+        !license ||
+        !carMake ||
+        !carModel ||
+        !carYear ||
+        !seats ||
+        !startLocation ||
+        !destination
+      ) {
+        alert("Please fill in all fields.");
+        return;
+      }
+
+      const newDriver = {
+        phone,
+        license,
+        carMake,
+        carModel,
+        carYear,
+        seats,
+        startLocation,
+        destination
+      };
+
+      // Save to individual driver key
+      localStorage.setItem("driver", JSON.stringify(newDriver));
+
+      // Save to drivers array
+      let drivers = JSON.parse(localStorage.getItem("drivers")) || [];
+
+      // Check if this phone number already exists and update
+      const existingIndex = drivers.findIndex(d => d.phone === phone);
+      if (existingIndex !== -1) {
+        drivers[existingIndex] = newDriver;
+      } else {
+        drivers.push(newDriver);
+      }
+
+      localStorage.setItem("drivers", JSON.stringify(drivers));
+
+      alert("Car details saved successfully!");
+      window.location.href = "driverhome.html";
+    }
+
+    function logout() {
+      localStorage.removeItem("driver");
+      alert("You have been logged out.");
+      window.location.href = "login5.html";
+    }
+  </script>
+
+</body>
+</html>

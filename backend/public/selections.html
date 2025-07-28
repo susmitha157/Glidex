@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlideX - Select a Ride</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: url('https://www.uberapps.tech/blog/images/top-leading-ride-sharing-apps.jpg') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            color: #fff;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #000;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .car-list {
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .car-card {
+            background: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            margin-bottom: 15px;
+        }
+
+        .car-card p {
+            margin: 5px 0;
+        }
+
+        .select-btn {
+            background: #28a745;
+            margin-top: 10px;
+            padding: 10px;
+            font-size: 16px;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        .select-btn:hover {
+            background: #218838;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Select a Ride</h1>
+        <p id="destination-text"><strong>Destination:</strong> </p>
+        
+        <div class="car-list" id="rideList"></div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const savedDestination = localStorage.getItem("destination");
+            if (savedDestination) {
+                document.getElementById("destination-text").innerHTML = `<strong>Destination:</strong> ${savedDestination}`;
+                displayAvailableRides(savedDestination);
+            } else {
+                document.getElementById("destination-text").innerHTML = "No destination selected.";
+            }
+        });
+
+        function displayAvailableRides(destination) {
+            const rideListContainer = document.getElementById('rideList');
+            rideListContainer.innerHTML = ""; // Clear previous results
+
+            const drivers = JSON.parse(localStorage.getItem('drivers')) || [];
+
+            if (drivers.length === 0) {
+                rideListContainer.innerHTML = "<p>No available rides at the moment.</p>";
+                return;
+            }
+
+            const filteredDrivers = drivers.filter(driver => driver.destination.toLowerCase() === destination.toLowerCase());
+
+            if (filteredDrivers.length === 0) {
+                rideListContainer.innerHTML = `<p>No cars available for ${destination}.</p>`;
+                return;
+            }
+
+            filteredDrivers.forEach(driver => {
+                const rideCard = document.createElement("div");
+                rideCard.classList.add("car-card");
+
+                const randomFare = Math.floor(Math.random() * 500) + 100;
+
+                rideCard.innerHTML = `
+                    <p><strong>Driver Phone:</strong> ${driver.phone}</p>
+                    <p><strong>Car:</strong> ${driver.carMake} ${driver.carModel} (${driver.carYear})</p>
+                    <p><strong>Seats Available:</strong> ${driver.seats}</p>
+                    <p><strong>Fare:</strong> ₹${randomFare}</p>
+                    <button class="select-btn" onclick="selectRide('${driver.phone}', ${randomFare})">Select Ride</button>
+                `;
+
+                rideListContainer.appendChild(rideCard);
+            });
+        }
+
+        function selectRide(driverPhone, fare) {
+            localStorage.setItem('selectedRide', JSON.stringify({ phone: driverPhone, fare }));
+            alert(`You have selected a ride with the driver at ${driverPhone} for ₹${fare}!`);
+            window.location.href = "confirmation.html";
+        }
+    </script>
+
+</body>
+</html>
